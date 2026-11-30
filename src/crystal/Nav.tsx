@@ -16,7 +16,6 @@ import { QuickLinks } from '../components/QuickLinks';
 import { SideTree } from '../components/SideTree';
 import { openNewTemplate } from '../lib/templates';
 import { FolderPlus, PinOff, Trash2 } from 'lucide-react';
-import { useNftEnabled } from '../lib/nft';
 import { useProfile } from '../lib/data';
 import { useFavorites, usePrefsWriter, type NavRef } from '../lib/ui';
 import { EditableItem, Sortable, useEditMode, useLayout, type LayoutItem } from '../lib/layout';
@@ -113,8 +112,7 @@ export function DesktopNav({ hideHome = false }: { hideHome?: boolean }) {
   const gIds = new Set(groups.map((g) => g.id));
   const collapsed = new Set<string>();
   let cur: string | null = null;
-  const nftOn = useNftEnabled();
-  const rows = lay.items.filter((it) => !(hideHome && it.id === '/' && !lay.layout.order?.includes('/') && !on) && (nftOn || it.id !== '/collections')).map((it) => { if (gIds.has(it.id)) { cur = it.id; return { it, g: null as string | null }; } return { it, g: cur }; });
+  const rows = lay.items.filter((it) => !(hideHome && it.id === '/' && !lay.layout.order?.includes('/') && !on)).map((it) => { if (gIds.has(it.id)) { cur = it.id; return { it, g: null as string | null }; } return { it, g: cur }; });
   // a folded group still shows the page you are on
   const isOn = (id: string) => { const n = navBy.get(id); return n ? isActive(loc.pathname, n) : loc.pathname === pinBy.get(id)?.href; };
   const folded = (id: string, g: string | null) => !!g && collapsed.has(g) && !isOn(id);
@@ -168,8 +166,7 @@ export function DesktopNav({ hideHome = false }: { hideHome?: boolean }) {
 function useNavNames() {
   const { lay } = useNavLayout();
   const by = new Map(lay.items.map((i) => [i.id, i]));
-  const nftOn = useNftEnabled();
-  return { by, ordered: lay.items.filter((i) => !i.hidden && (nftOn || i.id !== '/collections') && NAV.some((n) => n.match === i.id)).map((i) => NAV.find((n) => n.match === i.id)!) };
+  return { by, ordered: lay.items.filter((i) => !i.hidden && NAV.some((n) => n.match === i.id)).map((i) => NAV.find((n) => n.match === i.id)!) };
 }
 function readRecent(): string[] { try { const v = JSON.parse(getPref('recent', '[]')); return Array.isArray(v) ? v : []; } catch { return []; } }
 

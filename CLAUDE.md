@@ -96,7 +96,7 @@ English crystal journal: React 18 + TypeScript + Vite, TanStack Query, Supabase 
 - Delete my account: Settings → Account (`settings/Account.tsx`) → edge function `delete-account` (deployed, verify_jwt on): wipes `files/<uid>`, `backups/<uid>`, user secrets, then the auth user (all tables cascade).
 - One device, many accounts: `useSession` wipes the local cache (React Query, IndexedDB, `su:` prefs) when a different account signs in or on sign-out (`clearLocalData`).
 - Crash protection: `ErrorBoundary` around the app and around each screen (keyed by path).
-- The built-in NFT collections are the original artist's: `useNftEnabled()` = account already has `koleksiyon-` projects or `ui_prefs.nft_builtin`; new accounts get none (menu item hidden, Home window shows an empty art invite). New users see a Welcome card on Home until `ui_prefs.welcomed`.
+- My Collections is always in the menu and phone index tabs (user request). The built-in NFT collections are the original artist's: `useNftEnabled()` = account already has `koleksiyon-` projects or `ui_prefs.nft_builtin`; new accounts get none (menu item hidden, Home window shows an empty art invite). New users see a Welcome card on Home until `ui_prefs.welcomed`.
 
 ## Native app & phone notebook (Nov 2026, not yet published)
 - Capacitor iOS shell: `capacitor.config.ts` (appId `app.surreal.journal`, name SU'rreal), project in `ios/` (Swift Package Manager, no CocoaPods). Build: `npm run ios:sync` (vite build + cap sync, drops `public/nft` from the bundle) then xcodebuild for the simulator (`-derivedDataPath ios/build`). `src/lib/platform.ts`: `isNative`, `WEB_URL` (NFT images and email links point to the website inside the app).

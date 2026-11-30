@@ -12,6 +12,7 @@ const TABS: { to: string; match: string; label: string; g: [string, string, stri
   { to: '/tasks', match: '/tasks', label: 'Tasks', g: ['#D3B5FF', '#8B3DFF', '#4600AE'] },
   { to: '/projects', match: '/projects', label: 'Projects', g: ['#D8FF8F', '#8CD600', '#4D7600'] },
   { to: '/gallery', match: '/gallery', label: 'Gallery', g: ['#AAC7FF', '#1F6BFF', '#00359D'] },
+  { to: '/collections', match: '/collections', label: 'Collections', g: ['#FFD6F0', '#E83FAE', '#7E0F5C'] },
   { to: '/ideas', match: '/ideas', label: 'Ideas', g: ['#FFE49E', '#FFB800', '#8C6500'] },
   { to: '/pages', match: '/pages', label: 'Pages', g: ['#EBA6F2', '#C21FD1', '#6B1173'] },
   { to: '/inbox', match: '/inbox', label: 'Inbox', g: ['#91F6C2', '#0FB760', '#086535'] },
