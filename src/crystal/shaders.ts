@@ -157,52 +157,49 @@ void main() {
   float d = sdRound(p, c, h, r);
   if (d > 0.7) discard;
   float e = max(-d, 0.0);
-  // Crystal clear: the face shows the picture exactly where it is (nothing swims while scrolling),
-  // the thick rounded bevel really bends it.
-  float B = min(34.0, min(h.x, h.y) * 0.58);
-  float lr = min(max(r, B), min(h.x, h.y));
+  // v15 thick clear acrylic slab (reference): a wide polished bevel that bends and brightens the picture,
+  // bright white edge lines, a crisp face that shows the picture sharply behind a faint white veil.
+  float m = min(h.x, h.y);
+  float B = clamp(m * 0.14, 9.0, 18.0);
+  float lr = min(max(r, B), m);
   vec2 q = vec2(0.75, 0.0);
   vec2 g = vec2(sdRound(p + q.xy, c, h, lr) - sdRound(p - q.xy, c, h, lr), sdRound(p + q.yx, c, h, lr) - sdRound(p - q.yx, c, h, lr));
   g = length(g) > 0.01 ? normalize(g) : vec2(0.0, -1.0);
   float u = 1.0 - clamp(e / B, 0.0, 1.0);
-  float slope = u / sqrt(max(1.0 - u * u, 0.02));
+  float slope = u / sqrt(max(1.0 - u * u, 0.03));
   vec3 N = normalize(vec3(g * slope, 1.0));
-  vec3 ray = refract(vec3(0.0, 0.0, -1.0), N, 1.0 / 1.52);
-  vec2 bend = ray.xy / max(-ray.z, 0.25) * B * 2.4;
-  vec3 col = bg(p + bend, uBgLod);
-  col = (col - 0.5) * (1.0 + 0.07 * u) + 0.5 + 0.015 * u;
-  float F = clamp(0.04 + 0.96 * pow(max(1.0 - N.z, 0.0), 4.0), 0.0, 1.0);
-  col = mix(col, bg(p - bend * 1.6, uBgLod + 4.0) * 0.45 + 0.58, F * 0.85);
-  col *= 1.0 - 0.13 * exp(-(e - B * 0.3) * (e - B * 0.3) / 4.8);
-  col += vec3(0.13) * exp(-(e - B) * (e - B) / 1.7);
-  vec3 H1 = normalize(normalize(vec3(-0.55, -0.72, 0.55)) + vec3(0.0, 0.0, 1.0));
-  vec3 H2 = normalize(normalize(vec3(0.62, 0.68, 0.42)) + vec3(0.0, 0.0, 1.0));
-  col += vec3(1.0) * (pow(max(dot(N, H1), 0.0), 55.0) + pow(max(dot(N, H2), 0.0), 80.0) * 0.8) * max(1.0 - N.z, 0.0) * 1.6;
-  // reading depth: behind the words the picture rests very slightly out of focus and a touch brighter (still see-through,
-  // smooth 8-point blur, never a white face); the thick rim keeps its sharp refraction
-  float k = smoothstep(B * 0.45, B * 1.25, e);
-  if (k > 0.0) {
-    vec3 soft = bg(p, uBgLod + 1.05) * 0.2;
-    for (int i = 0; i < 8; i++) {
-      float t = float(i) * 0.785398;
-      soft += bg(p + vec2(cos(t), sin(t)) * (i % 2 == 0 ? 9.0 : 5.0), uBgLod + 1.05) * 0.1;
-    }
-    col = mix(col, mix(soft, vec3(1.0, 0.975, 0.99), 0.15), k);
-    col = mix(col, mix(vec3(dot(col, vec3(0.299, 0.587, 0.114))), col, 1.16), k);
-  }
-  // polished chrome rim: liquid-metal bands (sharp dark / bright changes) with a hot highlight and a shadow line behind it
-  float lw = clamp(min(h.x, h.y) * 0.09, 2.4, 6.4);
-  float turn = g.x * 3.1 - g.y * 4.2 + p.x * 0.017 + p.y * 0.023;
-  float s1 = sin(turn), s2 = sin(turn * 2.3 + 1.7);
-  vec3 metal = mix(vec3(0.24, 0.25, 0.40), vec3(0.88, 0.91, 1.0), smoothstep(-0.30, 0.18, s1));
-  metal = mix(metal, vec3(0.50, 0.46, 0.68), smoothstep(0.45, 0.9, s2) * 0.55);
-  metal += vec3(pow(max(s1, 0.0), 7.0) * 0.5);
-  metal *= mix(vec3(1.0), vec3(1.07, 0.93, 1.02), max(-g.x, 0.0));
-  metal *= mix(vec3(1.0), vec3(0.93, 1.03, 1.08), max(g.x, 0.0));
-  metal += vec3(0.55) * exp(-(e - lw * 0.35) * (e - lw * 0.35) / 0.55);
-  col = mix(col, clamp(metal, 0.0, 1.0), smoothstep(lw + 0.5, lw - 0.5, e) * 0.94);
-  col *= 1.0 - 0.28 * exp(-(e - lw - 1.0) * (e - lw - 1.0) / 0.8);
-  col += vec3(0.34) * exp(-(e - lw - 2.8) * (e - lw - 2.8) / 0.9);
+  vec3 ray = refract(vec3(0.0, 0.0, -1.0), N, 1.0 / 1.5);
+  vec2 bend = ray.xy / max(-ray.z, 0.3) * B * 1.6;
+  // face: sharp picture, a touch brighter, gently more saturated, with a soft white veil for reading
+  vec3 face = bg(p, uBgLod + 0.35);
+  face = mix(vec3(dot(face, vec3(0.299, 0.587, 0.114))), face, 1.12);
+  face = mix(face, vec3(1.0, 0.985, 1.0), 0.13);
+  // inner depth: a soft shadow just inside the bevel (the face sits lower than the rim) + a white inner glow line
+  float fi = e - B;
+  face *= 1.0 - 0.10 * exp(-fi * fi / 30.0) * step(0.0, fi);
+  // bevel: refracted, lifted toward white (clear acrylic edge), fresnel to the outside
+  vec3 rim = bg(p + bend, uBgLod + 0.6);
+  rim = mix(rim, vec3(1.0), 0.30 + 0.25 * u);
+  float F = clamp(0.05 + 0.95 * pow(max(1.0 - N.z, 0.0), 3.0), 0.0, 1.0);
+  rim = mix(rim, bg(p - bend * 1.3, uBgLod + 3.0) * 0.35 + 0.68, F * 0.7);
+  float inBevel = smoothstep(B + 0.8, B - 0.8, e);
+  vec3 col = mix(face, rim, inBevel);
+  // light from the top left: a hot specular streak along the bevel, a soft cool fill opposite
+  vec3 L1 = normalize(vec3(-0.6, -0.75, 0.55));
+  vec3 H1 = normalize(L1 + vec3(0.0, 0.0, 1.0));
+  vec3 H2 = normalize(normalize(vec3(0.6, 0.7, 0.5)) + vec3(0.0, 0.0, 1.0));
+  float spec = pow(max(dot(N, H1), 0.0), 40.0) * 1.3 + pow(max(dot(N, H2), 0.0), 70.0) * 0.45;
+  col += vec3(1.0) * spec * inBevel;
+  // white edge lines: outer lip, inner lip (thin and bright), a fine shadow seam inside each
+  col = mix(col, vec3(1.0), exp(-(e - 1.0) * (e - 1.0) / 0.7) * 0.92);
+  col *= 1.0 - 0.16 * exp(-(e - 2.6) * (e - 2.6) / 0.5);
+  col = mix(col, vec3(1.0), exp(-(e - B) * (e - B) / 0.9) * 0.85);
+  col *= 1.0 - 0.12 * exp(-(e - B - 2.0) * (e - B - 2.0) / 0.9);
+  col += vec3(0.10) * exp(-(e - B - 4.0) * (e - B - 4.0) / 6.0);
+  // chrome kiss on the outer lip: a silver band that darkens where it faces away from the light
+  float lit = dot(g, L1.xy);
+  vec3 chrome = mix(vec3(0.52, 0.55, 0.70), vec3(1.0), smoothstep(-0.6, 0.5, -lit));
+  col = mix(col, chrome, exp(-(e - 0.2) * (e - 0.2) / 0.35) * 0.55);
   float a = smoothstep(0.7, -0.5, d);
   o = vec4(col * a, a);
 }`;

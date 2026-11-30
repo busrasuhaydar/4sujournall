@@ -3037,3 +3037,122 @@ html.xg.xg.xg.xg.xg.xg.xg.xg.xg .main h2 { font-size: calc(35px * var(--ts, 1)) 
 html.xg.xg.xg.xg.xg.xg.xg.xg.xg .main .now-next .panel-head h2 { font-size: min(calc(35px * var(--ts, 1)), 10.4cqi) !important; }
 html.xg.xg.xg.xg.xg.xg.xg.xg.xg .main .qn-l { font-size: calc(35px * var(--ts, 1)); }
 @media (max-width: 760px) { html.xg.xg.xg.xg.xg.xg.xg.xg.xg .main :is(h2, .qn-l) { font-size: calc(28px * var(--ts, 1)) !important; } }
+
+/* ═══ Crystal v15 (Nov 30 2026): the reference look - clear thick acrylic slabs, white-silver lips, magenta/violet chrome script,
+   two-line date, glossy jewel orbs, tinted crystal pills ═══ */
+/* boxes: no dark metal outlines, white glass edges + a soft deep shadow (3D lift) */
+html.xg.xg.xg.xg.xg.xg .main :is(.glass.panel, .cr-hero, .card, .pcard, .kcard, .opp-card, .page-card, .nft-card) {
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.95), inset 0 2px 0 rgba(255,255,255,.9), inset 0 -2px 0 rgba(255,255,255,.55),
+    0 0 0 1px rgba(255,255,255,.75), 0 0 0 2px rgba(150,140,190,.28), 0 2px 0 1px rgba(255,255,255,.55),
+    0 18px 30px -16px rgba(60,10,70,.55), 0 4px 10px -4px rgba(60,10,70,.25) !important; }
+html.xg.xg.xg.xg.xg.xg.xg .main :is(.task-row, .routine, .idea-it, .now-card, .fu-row, .tpl-row, .bk-row, .file-card, .stat, .ha-quote, input.input, textarea.textarea, select.select) {
+  background-color: rgba(255,255,255,.28) !important;
+  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.95), inset 0 3px 6px -3px rgba(90,60,130,.28), 0 0 0 1px rgba(150,140,190,.35), 0 6px 12px -8px rgba(60,10,70,.45) !important; }
+/* headings: magenta + violet chrome script with a white lip, like the reference */
+html.xg.xg.xg.xg.xg.xg.xg.xg.xg.xg [data-hue] { --hl: #9a6cf0; --hm: #5a25c4; --hd: #26086e; }
+html.xg.xg.xg.xg.xg.xg.xg.xg.xg.xg :is([data-hue="0"], [data-hue="3"], [data-hue="6"]) { --hl: #f25aa8; --hm: #c0136b; --hd: #6a0538; }
+html.xg.xg.xg.xg.xg.xg.xg.xg.xg.xg .main :is(.cr-date, .cr-greet .script) { --hl: #f25aa8; --hm: #c0136b; --hd: #6a0538; }
+html.xg.xg.xg.xg.xg.xg.xg.xg.xg.xg .main :is(h1, h2, h3, h4, .cr-date, .cr-greet .script, .qn-l) {
+  background-image: linear-gradient(180deg, var(--hl) 0%, var(--hm) 38%, var(--hd) 49%, #fff 51.5%, var(--hl) 58%, var(--hm) 78%, var(--hd) 100%) !important;
+  -webkit-text-stroke: .45px var(--hd);
+  filter: drop-shadow(-.5px -.7px 0 #fff) drop-shadow(.8px 1px 0 #fff) drop-shadow(.6px 1px 0 rgba(90,80,140,.85)) drop-shadow(0 0 3px #fff) drop-shadow(0 4px 4px rgba(50,0,60,.32)) !important; }
+/* two-line date: flourished script + a huge bold chrome serif */
+html.xg.xg.xg.xg.xg.xg.xg.xg.xg.xg .main .cr-date { font-size: calc(64px * var(--ts, 1)) !important; line-height: 1.02 !important; }
+html.xg.xg.xg.xg.xg.xg.xg.xg.xg.xg .main .cr-date .cd-a { display: block; font-family: 'Great Vibes', var(--f-hand) !important; font-weight: 400 !important; }
+html.xg.xg.xg.xg.xg.xg.xg.xg.xg.xg .main .cr-date .cd-b { display: block; font-family: 'Playfair Display', var(--f-serif) !important; font-weight: 900 !important; font-size: 1.12em; letter-spacing: .01em; margin-top: -.05em; }
+html.xg.xg.xg.xg.xg.xg.xg.xg.xg.xg .main .cr-date :is(.cd-a, .cd-b) { background: inherit !important; -webkit-background-clip: text !important; background-clip: text !important; -webkit-text-fill-color: transparent !important; }
+html.xg.xg.xg.xg.xg.xg.xg.xg.xg.xg .main .cr-greet .script { font-family: 'Great Vibes', var(--f-hand) !important; font-weight: 400 !important; font-size: calc(46px * var(--ts, 1)) !important; }
+html.xg.xg.xg.xg .main .cr-heart { color: #c0136b; font-size: calc(34px * var(--ts, 1)); filter: drop-shadow(0 0 2px #fff) drop-shadow(0 1px 0 #fff); }
+/* weather / time: chrome-rimmed crystal capsules */
+html.xg.xg.xg.xg.xg .main .wchip { border: 2px solid transparent !important; border-radius: 999px !important; padding: 4px 16px !important; min-height: 40px;
+  background: linear-gradient(180deg, rgba(255,255,255,.85), rgba(244,236,252,.55) 50%, rgba(255,255,255,.8)) padding-box, linear-gradient(180deg, #fff, #a3a9c9 45%, #50567a 55%, #f2f4ff) border-box !important;
+  box-shadow: inset 0 2px 0 #fff, 0 3px 0 rgba(110,115,160,.55), 0 8px 12px -7px rgba(50,0,60,.55) !important; font-size: calc(19px * var(--ts, 1)); color: #1c0716; }
+html.xg.xg.xg.xg.xg .main .wchip .wtemp { font-size: calc(24px * var(--ts, 1)); font-weight: 800; }
+/* buttons: clear crystal pills tinted by what they do, chrome rim, glossy top */
+html.xg.xg.xg.xg.xg .main .btn, html.xg.xg.xg.xg .utilbar .btn {
+  --t1: #fff; --t2: #f3ecfb;
+  background: linear-gradient(180deg, rgba(255,255,255,.98) 0%, var(--t1) 45%, var(--t2) 55%, rgba(255,255,255,.92) 100%) padding-box,
+    linear-gradient(180deg, #fff 0%, #b3b9d6 40%, #5d6387 52%, #f4f6ff 75%, #8a90b4) border-box !important;
+  box-shadow: inset 0 1.5px 0 #fff, inset 0 -3px 6px -2px rgba(255,255,255,.9), 0 2px 0 rgba(120,124,168,.7), 0 9px 12px -7px rgba(50,0,60,.6) !important; }
+html.xg.xg.xg.xg.xg .main .btn.qa-task { --t1: #ffe1ee; --t2: #ffc4dc; }
+html.xg.xg.xg.xg.xg .main .btn.qa-event { --t1: #ffe4f2; --t2: #fcc9e5; }
+html.xg.xg.xg.xg.xg .main .btn.qa-idea { --t1: #fff6d6; --t2: #ffe9a6; }
+html.xg.xg.xg.xg.xg .main .btn.qa-todo { --t1: #ddf8f1; --t2: #bfeee3; }
+html.xg.xg.xg.xg.xg .main .btn.qa-search { --t1: #e6e8ff; --t2: #cfd4ff; }
+html.xg.xg.xg.xg.xg .main .btn.qa-plan { --t1: #ffd9ef; --t2: #ffb6dd; }
+html.xg.xg.xg.xg .main .qa-task svg { color: #e0115f; } html.xg.xg.xg.xg .main .qa-event svg { color: #d4146f; }
+html.xg.xg.xg.xg .main .qa-idea svg { color: #e2a200; } html.xg.xg.xg.xg .main .qa-todo svg { color: #0c9f84; }
+html.xg.xg.xg.xg .main .qa-search svg { color: #4a46d8; } html.xg.xg.xg.xg .main .qa-plan svg { color: #c0136b; }
+html.xg.xg.xg.xg.xg.xg .main .btn.btn-primary { --t1: #ffd3e8; --t2: #ffa8d2; color: #1c0716 !important; -webkit-text-fill-color: #1c0716; text-shadow: none !important; }
+html.xg.xg.xg.xg.xg.xg .main .btn.btn-primary :is(*, svg) { color: #c0136b !important; -webkit-text-fill-color: currentColor; text-shadow: none !important; }
+html.xg.xg.xg.xg.xg.xg .main .btn.btn-primary > :not(svg) { color: #1c0716 !important; }
+/* top bar: bigger chrome-rimmed glass controls */
+html.xg.xg.xg.xg .utilbar .btn { min-height: 42px; padding-inline: 14px; font-size: calc(16px * var(--ts, 1)); color: #1c0716; }
+html.xg.xg.xg.xg .utilbar .btn.icon-btn { width: 44px; padding: 0; }
+/* menu: glossy jewel spheres, active item = magenta→violet gradient pill */
+html.xg.xg.xg.xg .cr-nav a svg { border-radius: 50% !important;
+  background: radial-gradient(circle at 34% 28%, #fff 0 9%, rgba(255,255,255,.55) 16%, transparent 36%), radial-gradient(circle at 50% 120%, rgba(255,255,255,.6), transparent 55%), radial-gradient(circle at 50% 45%, var(--g1), var(--g2) 62%, var(--g3)) !important;
+  box-shadow: inset 0 -2px 4px rgba(0,0,0,.25), inset 0 0 0 1px rgba(255,255,255,.5), 0 0 0 1.5px rgba(255,255,255,.85), 0 3px 6px -2px rgba(40,0,50,.55) !important; color: #fff !important; }
+html.xg.xg.xg.xg .cb-left .cr-nav a { color: #1c0716; font-weight: 600; }
+html.xg.xg.xg.xg .cb-left .cr-nav a.active { border-radius: 999px; position: relative;
+  background: linear-gradient(90deg, #ff3fa4 0%, #d43fd0 45%, #8f5cf5 100%) padding-box, linear-gradient(180deg, #fff, #9aa0c4 50%, #fff) border-box !important; border: 2px solid transparent;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.55), inset 0 -3px 6px rgba(80,0,110,.35), 0 6px 14px -6px rgba(140,20,140,.75) !important; }
+html.xg.xg.xg.xg .cb-left .cr-nav a.active::after { content: "→"; margin-left: auto; padding-right: 8px; color: #fff; font-weight: 700; }
+/* profile: bigger chrome-framed avatar, bold greeting */
+@media (min-width: 761px) { html.xg.xg.xg.xg .cb-left .cr-medal:not(.cr-medal-top) { width: 104px; height: 104px; } }
+html.xg.xg.xg.xg .cr-medal { border: 3px solid transparent !important; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(160deg, #fff, #8d93b8 35%, #f6f7ff 52%, #4f5578 70%, #fff) border-box !important; }
+html.xg.xg.xg.xg .cr-hello b { font-size: calc(19px * var(--ts, 1)); color: #1c0716; }
+html.xg.xg.xg.xg .cr-hello span { font-style: italic; color: #2b0e24; }
+/* readable body text on clear glass: near-black ink with a crisp white halo */
+html.xg.xg.xg.xg.xg .main :is(p, li, td, label, .hero-sum, .muted, .small) { text-shadow: 0 0 1px #fff, 0 0 3px rgba(255,255,255,.95), 0 0 8px rgba(255,255,255,.7); }
+html.xg.xg.xg.xg.xg .main .hero-sum { background: rgba(255,255,255,.32); border-radius: 14px; padding: 8px 12px; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.9), 0 0 0 1px rgba(150,140,190,.3); }
+@media (max-width: 760px) {
+  html.xg.xg.xg.xg.xg.xg.xg.xg.xg.xg .main .cr-date { font-size: calc(36px * var(--ts, 1)) !important; }
+  html.xg.xg.xg.xg.xg.xg.xg.xg.xg.xg .main .cr-greet .script { font-size: calc(34px * var(--ts, 1)) !important; }
+  html.xg.xg.xg.xg .utilbar .btn { min-height: 38px; font-size: calc(14px * var(--ts, 1)); }
+  html.xg.xg.xg.xg .utilbar .btn.icon-btn { width: 40px; }
+}
+/* v15 tune: deeper solid jewel bodies with one bright mirror line (reads at first sight), bigger hero pills, stronger primary */
+html.xg.xg.xg.xg.xg.xg.xg.xg.xg.xg.xg .main :is(h1, h2, h3, h4, .cr-date, .cr-greet .script, .qn-l) {
+  background-image: linear-gradient(180deg, var(--hm) 0%, var(--hl) 22%, var(--hm) 42%, var(--hd) 52%, #fff 55%, var(--hl) 60%, var(--hm) 76%, var(--hd) 100%) !important; }
+html.xg.xg.xg.xg.xg.xg.xg .main .btn.btn-primary { --t1: #ffb8da; --t2: #ff8cc4; }
+@media (min-width: 761px) { html.xg.xg.xg.xg.xg.xg .main .qa .btn { min-height: 40px; padding: 6px 16px; font-size: calc(16.5px * var(--ts, 1)); gap: 7px; } html.xg.xg.xg.xg.xg.xg .main .qa .btn svg { width: 18px; height: 18px; }
+  html.xg.xg.xg.xg .cb-left .cr-medal:not(.cr-medal-top) { width: 92px; height: 92px; flex: none; } }
+html.xg.xg.xg.xg .cr-hello { min-width: 0; } html.xg.xg.xg.xg .cr-hello b { white-space: nowrap; }
+/* v15 phone fixes: hero art fits its column, chips wrap, nothing leaves the box */
+@media (max-width: 760px) {
+  html.xg .main .cr-hero { grid-template-columns: minmax(0,1fr) 78px !important; column-gap: 8px !important; }
+  html.xg .main .cr-hero .hero-top { min-width: 0; }
+  html.xg .main .cr-hero .hero-art, html.xg .main .cr-hero .hero-art :is(.ha-arch, .ha-frame) { width: 78px !important; max-width: 78px !important; min-width: 0; }
+  html.xg .main .cr-hero .ha-win { max-width: 100%; overflow: hidden; }
+  html.xg .main .cr-hero .ha-empty-t { font-size: calc(13px * var(--ts, 1)); }
+  html.xg .main .cr-hero .ha-glow { display: none; }
+  html.xg.xg.xg.xg.xg .main .hero-chips { flex-wrap: wrap; gap: 6px; max-width: 100%; }
+  html.xg.xg.xg.xg.xg .main .wchip { font-size: calc(15px * var(--ts, 1)); padding: 2px 11px !important; min-height: 34px; }
+  html.xg.xg.xg.xg.xg .main .wchip .wtemp { font-size: calc(19px * var(--ts, 1)); }
+  html.xg.xg.xg.xg.xg.xg .main .qa { flex-wrap: wrap; }
+  html.xg.xg.xg.xg.xg .main .hero-sum { padding: 6px 9px; }
+}
+@media (max-width: 760px) {
+  html.xg.xg.xg.xg.xg.xg.xg.xg.xg.xg.xg .main .cr-date { font-size: calc(31px * var(--ts, 1)) !important; }
+  html.xg.xg.xg.xg.xg.xg.xg.xg.xg.xg .main .cr-date .cd-b { white-space: nowrap; }
+  html.xg.xg.xg.xg.xg.xg.xg.xg.xg.xg .main .now-next .panel-head h2 { font-size: min(calc(28px * var(--ts, 1)), 9.4cqi) !important; }
+  html.xg.xg.xg.xg.xg.xg.xg.xg.xg.xg .main :is(h2, h3) { overflow-wrap: anywhere; max-width: 100%; }
+}
+/* v15 phone fit: rows and segmented filters wrap, buttons never squeeze their label or icon */
+@media (max-width: 760px) {
+  html.xg .main .row { flex-wrap: wrap; min-width: 0; }
+  html.xg .main .seg { flex-wrap: wrap; max-width: 100%; height: auto; row-gap: 4px; }
+  html.xg .main .seg > button { flex: 0 0 auto; }
+  html.xg .main .sort-pick { max-width: 100%; min-width: 0; }
+  html.xg .main .sort-pick select { max-width: 100%; min-width: 0; }
+  html.xg .main .btn { flex-shrink: 0; max-width: 100%; }
+  html.xg .main .btn.icon-btn { min-width: 36px; min-height: 36px; padding: 0 !important; overflow: visible; }
+  html.xg .main .btn > span:not(.lbl) { min-width: 0; }
+}
+@media (max-width: 760px) {
+  html.xg .main .look-it { flex-wrap: wrap; min-width: 0; }
+  html.xg .main .look-txt { min-width: 0; flex: 1 1 180px; }
+  html.xg .main .look-txt .btn { white-space: normal; height: auto; min-height: 34px; }
+}
+@media (max-width: 760px) { html.xg .main .def-row { flex-wrap: wrap; row-gap: 6px; } html.xg .main .def-row .input { flex: 1 1 150px; } }

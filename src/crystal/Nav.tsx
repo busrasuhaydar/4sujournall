@@ -103,7 +103,7 @@ function navJewel(n: number): CSSProperties {
 }
 
 /** Masaüstü sol menü (düzenleme modunda sürükle, gizle, yeniden adlandır, grup, sabitle). */
-export function DesktopNav({ hideHome = true }: { hideHome?: boolean }) {
+export function DesktopNav({ hideHome = false }: { hideHome?: boolean }) {
   const loc = useLocation();
   const { on } = useEditMode();
   const { lay, pins, groups, togglePin, addGroup, delGroup } = useNavLayout();

@@ -221,7 +221,7 @@ export default function Home() {
       <PresetBar editing={edit.on} />
       <section className="glass hero cr-hero">
         <div className="hero-main">
-          <div className="hero-top"><h1 className="cr-date">{formatLong(today)}</h1>
+          <div className="hero-top"><h1 className="cr-date">{(() => { const t = formatLong(today); const m = t.match(/^(.*?)\s(\d{1,2},\s\d{4})$/); return m ? <><span className="cd-a">{m[1]}</span> <span className="cd-b">{m[2]}</span></> : t; })()}</h1>
           <div className="hero-chips">
             {w ? (
               <div className="wchip" title={w.tip}>
@@ -237,12 +237,12 @@ export default function Home() {
           <p className="hero-sum">{bits.join(' · ')}.</p>
           {tasks.length > 0 && <div className="prog" style={{ maxWidth: 420 }} title={`${done}/${tasks.length} tasks completed`}><b style={{ width: `${Math.round((done / tasks.length) * 100)}%` }} /></div>}
           <div className="qa">
-            <button type="button" className="btn btn-primary btn-sm" onClick={() => openTask({ due_date: today })}><Plus size={14} />Task</button>
-            <button type="button" className="btn btn-glass btn-sm" onClick={() => openEvent({})}><CalendarPlus size={14} />Event</button>
-            <button type="button" className="btn btn-glass btn-sm" onClick={() => { const el = document.getElementById('qi') as HTMLTextAreaElement | null; el?.scrollIntoView({ behavior: 'smooth', block: 'center' }); el?.focus(); }}><Lightbulb size={14} />Idea</button>
-            <button type="button" className="btn btn-glass btn-sm" onClick={() => document.getElementById('todo-add')?.focus()}><ListPlus size={14} />To do</button>
-            <button type="button" className="btn btn-glass btn-sm" onClick={openSearch}><Search size={14} />Search <kbd className="kbd">⌘K</kbd></button>
-            <Link className="btn btn-glass btn-sm" to={`/day/${today}`}>Daily plan <ArrowRight size={14} /></Link>
+            <button type="button" className="btn btn-glass btn-sm qa-task" onClick={() => openTask({ due_date: today })}><Plus size={14} />Task</button>
+            <button type="button" className="btn btn-glass btn-sm qa-event" onClick={() => openEvent({})}><CalendarPlus size={14} />Event</button>
+            <button type="button" className="btn btn-glass btn-sm qa-idea" onClick={() => { const el = document.getElementById('qi') as HTMLTextAreaElement | null; el?.scrollIntoView({ behavior: 'smooth', block: 'center' }); el?.focus(); }}><Lightbulb size={14} />Idea</button>
+            <button type="button" className="btn btn-glass btn-sm qa-todo" onClick={() => document.getElementById('todo-add')?.focus()}><ListPlus size={14} />To do</button>
+            <button type="button" className="btn btn-glass btn-sm qa-search" onClick={openSearch}><Search size={14} />Search <kbd className="kbd">⌘K</kbd></button>
+            <Link className="btn btn-glass btn-sm qa-plan" to={`/day/${today}`}>Daily plan <ArrowRight size={14} /></Link>
           </div>
         </div>
         <HeroArt />

@@ -127,4 +127,6 @@ Rules at the END of `src/styles/crystal.css` win; earlier crystal blocks (v4–v
 - Never CSS `backdrop-filter` inside `.main`. No looping animations on page boxes (the notebook frame light is the allowed one).
 - No rainbow dispersion, no thin dark lines (keep the `length(g)` guard), no milky oval in the top bar. Numbers never white; calendar events solid colours with firm grid lines.
 
+**v15 (Nov 30 2026, on top of v14)**: BOX shader = clear thick acrylic slab (sharp face + faint white veil, refracting white bevel 9–18px, white lips, silver outer kiss; no dark metal bands). Headings magenta/violet only; date = `.cd-a` Great Vibes + `.cd-b` Playfair Display 900; nav icons = glossy jewel spheres, active item magenta→violet pill, Home shown in the menu; hero buttons tinted crystal pills (`qa-*`). Phone fit rules (rows/seg/def-row wrap, hero art 78px) at the end of crystal.css.
+
 **Not tested**: real iPad (speed, scroll jitter), popups, project pages with v14, effect of the rim light on frame rate.
